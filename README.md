@@ -2,12 +2,18 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22E3C4"></a>
+  <a href="https://github.com/nikilan013-ship-it/sitexray/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/nikilan013-ship-it/sitexray/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/nikilan013-ship-it/sitexray/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/nikilan013-ship-it/sitexray?color=22E3C4"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-0B1F3A">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-22E3C4">
   <img alt="Works on phone and laptop" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-8FB3D9">
 </p>
 
 # SiteXray
+
+### [Download for Windows](https://github.com/nikilan013-ship-it/sitexray/releases/latest) · one file, about 7 MB, no Python needed
+
+![Type a site and press Analyze](assets/start.png)
 
 **Paste a website, press Analyze, and see how it's built.** You get:
 
@@ -18,11 +24,17 @@
 
 It's free and open source (MIT), and it uses only the Python standard library, with no other packages to install. It runs on Windows, macOS, Linux and Android (Termux).
 
+![Part of a real report, for my own portfolio site](assets/report.png)
+
 ## What it can and cannot see
 
 A website's server-side code (PHP, Python, Node, database) never leaves the server, so no tool can download it. SiteXray looks at public signals such as response headers, cookies, URL patterns and generator tags, and makes an educated guess about the back end. The report labels these guesses as inferred. Everything else in the report comes from files the site sends to every visitor.
 
 ## Quick start
+
+**Windows:** download `SiteXray.exe` from the [latest release](https://github.com/nikilan013-ship-it/sitexray/releases/latest) and double-click it. Your browser opens, ready to analyze. Windows may say the publisher is unknown, because the file is not code-signed. The release page lists its SHA-256 so you can check your download. To update, download the newest file.
+
+**Any system with Python 3.10 or newer:**
 
 ```bash
 python -m sitexray --web      # one-click page in your browser
@@ -108,14 +120,12 @@ reports/example.com-20261212-101500.zip
 
 ## Add a technology
 
-Open `sitexray/signatures.py` and add an entry:
+In your own copy, open `sitexray/signatures.py` and add an entry:
 
 ```python
 {"name": "MyFramework", "category": "JavaScript framework",
  "html": r"data-myfw", "script": r"myfw(\.min)?\.js", "headers": {"x-powered-by": r"myfw"}},
 ```
-
-Run the tests and send a pull request.
 
 ## Tests
 
@@ -133,9 +143,9 @@ The tests start a small local fixture site, so they don't need the internet.
 - Keep the default delay. Crawling fast can overload small sites and get your IP blocked.
 - Sites that block bots in robots.txt (GitHub does, for example) are skipped, and the report says so.
 
-## Contributing
+## Questions and problems
 
-New fingerprints, better site-type rules and bug reports are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+[Open an issue](https://github.com/nikilan013-ship-it/sitexray/issues). Include the website and what the report got wrong. This project does not take pull requests.
 
 ## License
 
