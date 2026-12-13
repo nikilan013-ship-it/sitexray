@@ -1,0 +1,1 @@
+{"version":3,"sources":["webpack://demo/./src/App.tsx","webpack://demo/../../etc/passwd"],"sourcesContent":["export const App = 1;","nope"],"mappings":""}

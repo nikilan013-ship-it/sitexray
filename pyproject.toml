@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitexray"
+version = "0.1.0"
+description = "One click: download a website's public front-end code and get a report on its structure, tech stack and how it works."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sitexray = "sitexray.cli:main"
+
+[tool.setuptools]
+packages = ["sitexray"]
+
+[tool.setuptools.package-data]
+sitexray = ["static/*"]

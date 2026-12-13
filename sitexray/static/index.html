@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteXray</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20width%3D%22256%22%20height%3D%22256%22%20role%3D%22img%22%20aria-label%3D%22SiteXray%20logo%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230B1F3A%22/%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2306111F%22/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22beam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322E3C4%22%20stop-opacity%3D%220%22/%3E%20%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%2322E3C4%22%20stop-opacity%3D%220.55%22/%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322E3C4%22%20stop-opacity%3D%220%22/%3E%20%3C/linearGradient%3E%20%3CclipPath%20id%3D%22screen%22%3E%3Crect%20x%3D%2244%22%20y%3D%2278%22%20width%3D%22168%22%20height%3D%22118%22%20rx%3D%226%22/%3E%3C/clipPath%3E%20%3C/defs%3E%20%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%20fill%3D%22url%28%23bg%29%22/%3E%20%3Crect%20x%3D%2236%22%20y%3D%2252%22%20width%3D%22184%22%20height%3D%22152%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%238FB3D9%22%20stroke-width%3D%228%22/%3E%20%3Cline%20x1%3D%2236%22%20y1%3D%2278%22%20x2%3D%22220%22%20y2%3D%2278%22%20stroke%3D%22%238FB3D9%22%20stroke-width%3D%228%22/%3E%20%3Ccircle%20cx%3D%2256%22%20cy%3D%2265%22%20r%3D%225%22%20fill%3D%22%23FF6B6B%22/%3E%20%3Ccircle%20cx%3D%2272%22%20cy%3D%2265%22%20r%3D%225%22%20fill%3D%22%23FFC857%22/%3E%20%3Ccircle%20cx%3D%2288%22%20cy%3D%2265%22%20r%3D%225%22%20fill%3D%22%2322E3C4%22/%3E%20%3Cg%20clip-path%3D%22url%28%23screen%29%22%3E%20%3Crect%20x%3D%2244%22%20y%3D%22104%22%20width%3D%22168%22%20height%3D%2264%22%20fill%3D%22url%28%23beam%29%22/%3E%20%3Cpath%20d%3D%22M100%20112%20L78%20137%20L100%20162%22%20fill%3D%22none%22%20stroke%3D%22%2322E3C4%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M156%20112%20L178%20137%20L156%20162%22%20fill%3D%22none%22%20stroke%3D%22%2322E3C4%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M138%20106%20L118%20168%22%20fill%3D%22none%22%20stroke%3D%22%23E8F6FF%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22/%3E%20%3C/g%3E%20%3Cline%20x1%3D%2228%22%20y1%3D%22137%22%20x2%3D%22228%22%20y2%3D%22137%22%20stroke%3D%22%2322E3C4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%222%208%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22/%3E%20%3C/svg%3E">
+<meta name="theme-color" content="#0B1F3A">
+<style>
+  :root{--bg:#f3f6fa;--card:#fff;--fg:#0B1F3A;--muted:#5b6b80;--accent:#0E9F88;--line:#dde4ee}
+  @media (prefers-color-scheme:dark){:root{--bg:#06111F;--card:#0B1F3A;--fg:#E8F6FF;--muted:#8FB3D9;--accent:#22E3C4;--line:#2c3036}}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+  main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:1.7rem;margin:.2em 0;display:flex;align-items:center;gap:12px}
+  h1 svg{width:48px;height:48px;flex:none}
+  h1 b{color:var(--accent)}
+  p.sub{color:var(--muted);margin-top:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+  form{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=url],input[type=text]{flex:1 1 260px;font-size:17px;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+  button{font-size:17px;padding:14px 22px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5}
+  .opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px;align-items:center}
+  .opts input[type=number]{width:70px;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+  #log{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;max-height:220px;overflow:auto;white-space:pre-wrap;color:var(--muted)}
+  .chips span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:14px}
+  .links a{display:inline-block;margin:8px 10px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:600}
+  .hidden{display:none}
+  footer{color:var(--muted);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SiteXray logo"> <defs> <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#0B1F3A"/> <stop offset="1" stop-color="#06111F"/> </linearGradient> <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#22E3C4" stop-opacity="0"/> <stop offset="0.5" stop-color="#22E3C4" stop-opacity="0.55"/> <stop offset="1" stop-color="#22E3C4" stop-opacity="0"/> </linearGradient> <clipPath id="screen"><rect x="44" y="78" width="168" height="118" rx="6"/></clipPath> </defs> <rect rx="56" fill="url(#bg)"/> <rect x="36" y="52" width="184" height="152" rx="14" fill="none" stroke="#8FB3D9" stroke-width="8"/> <line x1="36" y1="78" x2="220" y2="78" stroke="#8FB3D9" stroke-width="8"/> <circle cx="56" cy="65" r="5" fill="#FF6B6B"/> <circle cx="72" cy="65" r="5" fill="#FFC857"/> <circle cx="88" cy="65" r="5" fill="#22E3C4"/> <g clip-path="url(#screen)"> <rect x="44" y="104" width="168" height="64" fill="url(#beam)"/> <path d="M100 112 L78 137 L100 162" fill="none" stroke="#22E3C4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M156 112 L178 137 L156 162" fill="none" stroke="#22E3C4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/> <path d="M138 106 L118 168" fill="none" stroke="#E8F6FF" stroke-width="10" stroke-linecap="round"/> </g> <line x1="28" y1="137" x2="228" y2="137" stroke="#22E3C4" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.9"/> </svg><span>Site<b>Xray</b></span></h1>
+  <p class="sub">Paste a website. One click gets its public code, structure, tech stack and a plain-English explanation.</p>
+
+  <div class="card">
+    <form id="f">
+      <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required>
+      <button id="go" type="submit">Analyze</button>
+    </form>
+    <div class="opts">
+      <label>Pages <input id="pages" type="number" min="1" max="200" value="25"></label>
+      <label><input id="media" type="checkbox" checked> include images and fonts</label>
+    </div>
+  </div>
+
+  <div id="progress" class="card hidden">
+    <strong id="status">Working…</strong>
+    <div id="log"></div>
+  </div>
+
+  <div id="result" class="card hidden">
+    <div><strong>Site type:</strong> <span id="stype"></span></div>
+    <div style="margin-top:8px"><strong>Tech stack:</strong></div>
+    <div id="techs" class="chips"></div>
+    <div id="counts" style="color:var(--muted);font-size:14px;margin-top:6px"></div>
+    <div class="links">
+      <a id="report" target="_blank" rel="noopener">Open full report</a>
+      <a id="zip">Download code + report (.zip)</a>
+      <a id="md" target="_blank" rel="noopener">Markdown</a>
+    </div>
+  </div>
+
+  <footer>Only public files are collected. robots.txt is respected and requests are spaced out. Back-end details are inferred, never certain.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let timer = null;
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("go").disabled = true;
+  $("result").classList.add("hidden");
+  $("progress").classList.remove("hidden");
+  $("status").textContent = "Working… this takes about a second per page.";
+  $("log").textContent = "";
+  const r = await fetch("/api/scan", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({url: $("url").value, max_pages: +$("pages").value, include_media: $("media").checked})});
+  const j = await r.json();
+  if (!r.ok) { $("status").textContent = j.error || "Failed"; $("go").disabled = false; return; }
+  clearInterval(timer);
+  timer = setInterval(() => poll(j.job), 1200);
+});
+async function poll(id) {
+  const j = await (await fetch("/api/job/" + id)).json();
+  $("log").textContent = (j.log || []).join("\n");
+  $("log").scrollTop = 1e9;
+  if (j.state === "running") return;
+  clearInterval(timer);
+  $("go").disabled = false;
+  $("status").textContent = j.state === "done" ? "Done." : "Could not analyze this site. See the log above.";
+  if (!j.report) return;
+  $("stype").textContent = (j.site_type || []).join(", ") || "unknown";
+  $("techs").innerHTML = "";
+  (j.techs || []).forEach(t => { const s = document.createElement("span"); s.textContent = t; $("techs").appendChild(s); });
+  if (!(j.techs || []).length) $("techs").textContent = "Nothing recognised";
+  $("counts").textContent = `${j.pages} pages and ${j.files} files collected`;
+  $("report").href = j.report; $("zip").href = j.zip; $("md").href = j.markdown;
+  $("result").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
