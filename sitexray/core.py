@@ -20,7 +20,8 @@ def inspect_site(url: str, out_root: str | Path = "reports", max_pages: int = 25
         url = "https://" + url.strip()
     host = urllib.parse.urlsplit(url).hostname or "site"
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    out = Path(out_root) / f"{re.sub(r'[^\w.-]', '_', host)}-{stamp}"
+    safe_host = re.sub(r"[^\w.-]", "_", host)
+    out = Path(out_root) / f"{safe_host}-{stamp}"
     fetcher = Fetcher(delay=delay, respect_robots=respect_robots, allow_private=allow_private)
     res = Crawler(url, out, fetcher, max_pages=max_pages, max_assets=max_assets,
                   include_media=include_media, log=log).run()
